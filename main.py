@@ -9,6 +9,7 @@ WELCOME_CHANNEL_ID = int(os.getenv('WELCOME_CHANNEL_ID'))
 
 intents = discord.Intents.default()
 intents.members = True
+intents.message_content = True
 
 bot = commands.Bot(command_prefix='!', intents=intents)
 gif_url = "https://c.tenor.com/Cm4nwm9bYU0AAAAd/tenor.gif"
@@ -33,7 +34,6 @@ async def on_member_join(member):
             color=0x00ff00
         )
         embed.set_thumbnail(url=member.avatar.url if member.avatar else member.default_avatar.url)
-        embed.set_footer(text="伺服器管理團隊永遠支持你 💖")
         embed.timestamp = discord.utils.utcnow()
         embed.set_image(url=gif_url)
         await channel.send(embed=embed)
